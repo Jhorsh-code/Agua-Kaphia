@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agua Kaphia Ilo — Futurista</title>
+  <meta name="description" content="Agua Kaphia Ilo: agua ozonizada con delivery en Ilo y zonas cercanas." />
+  <meta name="theme-color" content="#0a0f16" />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{
+      background: linear-gradient(135deg, #0a0f16 0%, #1a2333 100%);
+      color: #fdfdfd;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(34,211,238,.25), transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(124,58,237,.2), transparent 65%);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 40px, rgba(34,211,238,.08) 40px 41px),
+        repeating-linear-gradient(90deg, transparent 0 40px, rgba(16,185,129,.08) 40px 41px);
+      opacity:.2;
+      z-index:-1;
+    }
+    h1.big-heading, h2, h3, .sub-heading, p, label, footer, .logo, .menu a{
+      color:#ffffff !important;
+    }
+    .sub-heading{color:#d1d5db !important;}
+    .card p, .info, #form-estado{color:#e5e7eb !important;}
+    .map-wrapper{position:relative; width:100%; max-width:1120px; margin:10px 0 0; border:1px solid rgba(255,255,255,.15); border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .map-wrapper::before{content:""; position:absolute; inset:0; pointer-events:none; box-shadow: inset 0 0 0 1px rgba(34,211,238,.2)}
+    .map-wrapper iframe{display:block; width:100%; height:380px; border:0}
+    .map-controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0}
+    .map-controls label{font-weight:800}
+    .map-controls select, .map-controls input[type="range"]{background:#0b1118; color:#e6edf3; border:1px solid #1a2432; border-radius:10px; padding:8px 10px}
+    .map-open{margin-top:10px}
+    @media (max-width: 560px){ .map-wrapper iframe{height:260px} }
+    .btn, .menu a, .hamb{min-height:44px}
+    .hamb{font-size:22px; padding:10px 14px}
+    @media (max-width: 900px){
+      .menu.open a{padding:12px 14px}
+    }
+    @media (max-width: 560px){
+      .big-heading{font-size:clamp(28px, 8.5vw, 44px)}
+      .sub-heading{font-size:1rem; line-height:1.55}
+      .btn{width:100%; text-align:center}
+    }
+    @media (hover: none){
+      .card{transform:none !important}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">Agua Kaphia <span>Ilo</span></div>
+      <button class="hamb" id="hamb">☰</button>
+      <div class="menu" id="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#about">Nosotros</a>
+        <a href="#productos">Productos</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </nav>
+  <header id="inicio" class="hero">
+    <h1 class="big-heading">Agua de mesa ozonizada<br><span>pura y segura</span></h1>
+    <p class="sub-heading">Somos un equipo local en Ilo comprometido con tu salud e hidratación. Delivery en la ciudad y zonas cercanas.</p>
+    <a class="btn primary" href="#contacto">Haz tu pedido</a>
+  </header>
+  <section id="about" class="section">
+    <h2>Nosotros</h2>
+    <p>En Agua Kaphia Ilo trabajamos con dedicación para garantizar agua ozonizada de alta calidad. Somos 100% ileños y nuestro compromiso es la confianza y puntualidad en cada entrega.</p>
+  </section>
+  <section id="productos" class="section">
+    <h2>Productos</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Bidones de 20L</h3>
+        <p>Perfectos para familias, oficinas y negocios. Agua siempre fresca y lista.</p>
+      </div>
+      <div class="card">
+        <h3>Botellas personales</h3>
+        <p>Presentaciones de 600 ml y 1L, ideales para tu día a día.</p>
+      </div>
+      <div class="card">
+        <h3>Entrega programada</h3>
+        <p>Suscríbete y recibe tu pedido de manera puntual sin preocuparte.</p>
+      </div>
+    </div>
+  </section>
+  <section id="galeria" class="section">
+    <h2>Galería</h2>
+    <div class="gallery">
+      <img src="Imagen01.jpg" alt="Bidones Agua Kaphia en Ilo">
+      <img src="Imagen02.png" alt="Botellas personales Agua Kaphia">
+      <img src="Imagen03.jpg" alt="Entrega de Agua Kaphia en Ilo">
+    </div>
+  </section>
+  <section id="contacto" class="section">
+    <h2>Contacto</h2>
+    <p>Déjanos tu mensaje y te responderemos pronto.</p>
+    <form id="form-contacto" novalidate>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" required>
+      <label for="email">Correo</label>
+      <input id="email" name="email" type="email" required>
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+      <button class="btn primary" type="submit">Enviar</button>
+    </form>
+    <p id="form-estado"></p>
+    <div class="info">
+      <p>📞 Teléfono: 960 550 741 · 914 390 546</p>
+      <p>📍 Referencia: altura de <strong>Multiapoyo Ilo</strong> — Ilo, Moquegua</p>
+      <p>👍 <a href="https://www.facebook.com/AguaKaphiaIlo/" target="_blank">Facebook oficial</a></p>
+    </div>
+
+    <div class="map-ui">
+      <div class="map-controls">
+        <label for="map-mode">Vista:</label>
+        <select id="map-mode">
+          <option value="map" selected>Mapa</option>
+          <option value="street">Street View</option>
+        </select>
+        <label for="map-zoom">Zoom:</label>
+        <input id="map-zoom" type="range" min="12" max="20" value="18" />
+      </div>
+      <div class="map-wrapper" aria-label="Mapa de ubicación">
+        <iframe id="map-iframe" src="https://www.google.com/maps?q=-17.6537266,-71.3297194&z=18&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Mapa: Agua Kaphia Ilo"></iframe>
+      </div>
+      <div class="map-open">
+        <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=-17.6537266,-71.3297194" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a class="btn primary" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-17.6537266,-71.3297194&heading=0&pitch=0&fov=80" target="_blank" rel="noopener" style="margin-left:10px">Ver en Street View</a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    © <span id="year"></span> Agua Kaphia Ilo · Diseñado con 💙 en Ilo, Moquegua
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      const lat = -17.6537266; const lng = -71.3297194;
+      const q = encodeURIComponent(`${lat},${lng}`);
+      const iframe = document.getElementById('map-iframe');
+      const zoom = document.getElementById('map-zoom');
+      const mode = document.getElementById('map-mode');
+      function setMap(){
+        if(!iframe) return;
+        if(mode.value === 'map'){
+          iframe.src = `https://www.google.com/maps?q=${q}&z=${zoom.value}&output=embed`;
+        }else{
+          iframe.src = `https://www.google.com/maps?q=${q}&layer=c&output=embed`;
+        }
+      }
+      if(zoom) zoom.addEventListener('input', setMap);
+      if(mode) mode.addEventListener('change', setMap);
+    })();
+  </script>
+</body>
+</html>
